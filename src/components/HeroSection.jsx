@@ -7,8 +7,7 @@ const HeroSection = () => {
 
   const hoverItems = [
     { id: 1, url: "https://static.vecteezy.com/system/resources/previews/028/727/880/non_2x/waving-hand-icon-emoji-sticker-free-png.png", label: "Hey There!" },
-    // { id: 1, url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800", label: "Hey There!" },
-    { id: 2, url: "https://images.unsplash.com/photo-1520038569969-98da7959fcbd?q=80&w=800", label: "together?" },
+    { id: 2, url: "https://autumnscraftycorner.com/cdn/shop/products/whatchadoinsticker_1024x1024.png?v=1751575940", label: "together?" },
     { id: 3, url: "https://images.vexels.com/media/users/3/145334/isolated/svg/2e30195bf9f92b8ee4f317be94c31558.svg", label: "media kit." }
   ];
 
@@ -111,9 +110,9 @@ const HeroSection = () => {
 
         <div className="py-4 flex items-center">
           <h1 className={`${tallTextClass} flex items-center`}>
-            <span className="work-highlight inline-block text-[#c5a34d] italic pr-6 relative transform -rotate-3">
+            <span className="work-highlight inline-block text-black [-webkit-text-stroke:4px_white] italic pr-6 relative transform -rotate-3">
               Whatcha
-              <span className="absolute -top-4 -right-2 text-[2vw] text-white/10 ">✦</span>
+              <span className="absolute -top-4 -right-2 text-[2vw] text-white [-webkit-text-stroke:4px_black]">✦</span>
             </span>
             <span className="hover-trigger transition-opacity">doin'?</span>
           </h1>
@@ -121,7 +120,7 @@ const HeroSection = () => {
 
         <div className="py-4">
           <h1 className={`${tallTextClass} hover-trigger text-outline-thin`}>
-            Huhhh?
+            Coding?
           </h1>
         </div>
       </div>
@@ -130,3 +129,4 @@ const HeroSection = () => {
 };
 
 export default HeroSection;
+

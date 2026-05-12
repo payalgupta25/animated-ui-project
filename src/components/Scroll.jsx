@@ -48,7 +48,7 @@ const Scroll = () => {
         {/* The Product/Bottle Image */}
         <div ref={bottleRef} className="absolute inset-0 z-0 flex items-center justify-center px-20">
           <img 
-            src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2070&auto=format&fit=crop" 
+            src="https://img.freepik.com/premium-photo/isolated-shot-whiskey-with-splash-black-background_288539-877.jpg" 
             alt="Product"
             className="h-[80%] object-contain opacity-80"
           />
@@ -56,12 +56,12 @@ const Scroll = () => {
 
         {/* Revealed White Text */}
         <h1 className={`${sharedTextStyle} text-white relative z-10 mix-blend-difference`}>
-          THE BON <br /> COLLECTIF
+          THE ONLY <br /> DESIGNER
         </h1>
 
         {/* Bottom Credits */}
         <div className="absolute bottom-10 w-full px-12 flex justify-between items-end text-white font-mono text-[10px] tracking-widest z-20">
-          <p>BACARDI © 2026</p>
+          <p>MADE WITH LOVE © 2026</p>
           <div className="flex gap-4">
              <span className="w-4 h-4 bg-white rounded-full"></span>
              <span className="w-4 h-4 bg-white rounded-full"></span>
@@ -76,12 +76,12 @@ const Scroll = () => {
         style={{ clipPath: "inset(0% 0% 0% 0%)" }}
       >
         <div className="absolute top-10 font-mono text-[10px] text-zinc-500 tracking-[0.2em] text-center">
-          <p>BONJOUR@THEBONCOLLECTIF.COM</p>
-          <p>13 RUE VIVIENNE, 75002 PARIS 🇫🇷 FRANCE</p>
+          <p>payalgupta425@gmail.com</p>
+          <p>NEW DELHI, INDIA</p>
         </div>
 
         <h1 className={`${sharedTextStyle} text-black`}>
-          THE BON <br /> COLLECTIF
+          THE ONE <br /> DESIGNER
         </h1>
       </div>
 

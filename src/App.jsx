@@ -8,12 +8,14 @@ import Noah from './components/Noah.jsx'
 import Scroll from './components/Scroll.jsx'
 import TextImg from './components/TextImg.jsx'
 import Gallery from './components/Gallery.jsx'
+import Horizontal from './components/Horizontal.jsx'
 function App() {
 
   return (
     <div>
       <HeroSection/>
       <Scroll/>
+      <Horizontal/>
       <Noah/>
       <TextImg/>
       <Gallery/>

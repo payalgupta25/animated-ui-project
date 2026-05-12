@@ -1,64 +1,3 @@
-// import React, { useEffect, useRef } from 'react';
-// import { gsap } from 'gsap';
-// import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-// gsap.registerPlugin(ScrollTrigger);
-
-// const Gallery = () => {
-//   const containerRef = useRef(null);
-//   const galleryRef = useRef(null);
-
-//   useEffect(() => {
-//     const ctx = gsap.context(() => {
-//       const items = gsap.utils.toArray('.gallery-item');
-      
-//       // The "Ladder" Animation
-//       // We animate them from a shifted Y position to their natural position
-//       gsap.fromTo(items, 
-//         { y: (i) => i * 400 }, // Initial staggered vertical offset
-//         {
-//           y: 0,
-//           ease: "none",
-//           scrollTrigger: {
-//             trigger: containerRef.current,
-//             start: "top top",
-//             end: "+=3000", // Controls how long the stacking takes
-//             scrub: 1,
-//             pin: true, // Pins the container while items stack
-//           }
-//         }
-//       );
-//     }, containerRef);
-
-//     return () => ctx.revert();
-//   }, []);
-
-//   const images = [
-//     "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000",
-//     "https://images.unsplash.com/photo-1539109132314-347506095d2e?q=80&w=1000",
-//     "https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1000",
-//     "https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?q=80&w=1000"
-//   ];
-
-//   return (
-//     <section ref={containerRef} className="gallery-section">
-//       <div className="gallery-header">
-//         <h2 className="gallery-title">CRAFTING<br/>CULTURE</h2>
-//         <p className="gallery-subtitle">STYLING THE WORLD’S<br/>LEADING BRANDS.</p>
-//       </div>
-
-//       <div ref={galleryRef} className="gallery-grid">
-//         {images.map((src, i) => (
-//           <div key={i} className={`gallery-item item-${i}`}>
-//             <img src={src} alt={`Fashion ${i}`} />
-//           </div>
-//         ))}
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default Gallery;
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -70,63 +9,96 @@ const Gallery = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // We target the items for the "flying" effect
+      const items = gsap.utils.toArray('.gallery-item');
+      
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top top",
-          end: "+=400%", // Feel of the scroll "length"
+          end: "+=400%", 
           pin: true,
-          scrub: 1.5,
+          scrub: 1,
         }
       });
 
-      // Fly-in animation: Horizontal (x) + Vertical (y) + Rotation
-      tl.from(".item-1", { x: "80vw", y: "60vh", rotate: 15 }, 0)
-        .from(".item-2", { x: "-80vw", y: "80vh", rotate: -15 }, 0.2)
-        .from(".item-3", { x: "100vw", y: "40vh", rotate: 25 }, 0.4)
-        .from(".item-4", { x: "-100vw", y: "100vh", rotate: -20 }, 0.6);
+      // THE CREATIVE MOVE: 
+      // 1. Start all images small and centered.
+      // 2. "Fan" them out to different corners so they are all visible.
+      // 3. Finally, bring them back into a clean stack.
+      
+      tl.fromTo(items, 
+        { scale: 0.5, opacity: 0, x: 0, y: 100 },
+        { 
+          scale: 1, 
+          opacity: 1, 
+          y: 0, 
+          stagger: 0.2, 
+          duration: 1, 
+          ease: "power4.out" 
+        }
+      )
+      // Fan out move - making sure all are seen
+      .to(".item-1", { x: "-15vw", y: "-10vh", rotate: -8 }, "fan")
+      .to(".item-2", { x: "15vw", y: "-5vh", rotate: 5 }, "fan")
+      .to(".item-3", { x: "-10vw", y: "15vh", rotate: -5 }, "fan")
+      .to(".item-4", { x: "10vw", y: "10vh", rotate: 10 }, "fan")
+      
+      // Final Stack move - bringing them into the "Ladder"
+      .to(items, {
+        x: 0,
+        y: (i) => i * 40, // Stacks them slightly offset vertically
+        rotate: (i) => i * -2,
+        duration: 1,
+        ease: "expo.inOut"
+      });
+
     }, containerRef);
 
     return () => ctx.revert();
   }, []);
 
+  const portfolioItems = [
+    { id: 1, title: "Modern UI", img: "https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=800" },
+    { id: 2, title: "Motion", img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800" },
+    { id: 3, title: "Code Art", img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800" },
+    { id: 4, title: "UX Lab", img: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=800" },
+  ];
+
   return (
-    <section 
-      ref={containerRef} 
-      className="relative w-full h-screen bg-black overflow-hidden flex items-center px-[8vw]"
-    >
-      {/* Left Side: Sticky Text */}
-      <div className="flex-1 z-50">
-        <h1 className="font-extrabold text-[9vw] leading-[0.8] tracking-tighter text-white font-inter">
-          CRAFTING<br />CULTURE
+    <section ref={containerRef} className="relative w-full h-screen bg-[#0a0a0a] flex flex-col md:flex-row items-center justify-between px-[10vw] overflow-hidden">
+      
+      {/* Dynamic Background Text - Adds "Creative" Depth */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <h2 className="text-[25vw] font-black text-white/[0.02] uppercase leading-none">
+          Portfolio
+        </h2>
+      </div>
+
+      <div className="relative z-10 w-full md:w-1/2">
+        <h1 className="text-white text-[8vw] md:text-[6vw] font-black leading-[0.9] tracking-tighter">
+          CURATED<br/><span className="text-zinc-500">WORKS.</span>
         </h1>
-        <p className="mt-8 font-bold text-sm uppercase tracking-widest text-gray-500">
-          STYLING THE WORLD’S<br />LEADING BRANDS.
+        <p className="text-zinc-500 mt-6 text-sm uppercase tracking-widest font-bold max-w-xs">
+          Showcasing specialized <span className="text-white">Frontend Interactions</span> & smooth motion design.
         </p>
       </div>
 
-      {/* Right Side: The Ladder Stack */}
-      <div className="flex-1 relative h-[80vh] w-full">
-        {/* Item 1 */}
-        <div className="item-1 absolute top-[5%] right-[5%] w-[320px] h-[450px] shadow-2xl rounded-xl overflow-hidden z-10">
-          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" className="w-full h-full object-cover" alt="" />
-        </div>
-        
-        {/* Item 2 */}
-        <div className="item-2 absolute top-[15%] right-[15%] w-[320px] h-[450px] shadow-2xl rounded-xl overflow-hidden z-20">
-          <img src="https://images.unsplash.com/photo-1539109132314-347506095d2e?auto=format&fit=crop&w=800&q=80" className="w-full h-full object-cover" alt="" />
-        </div>
-
-        {/* Item 3 */}
-        <div className="item-4 absolute top-[25%] right-[2%] w-[320px] h-[450px] shadow-2xl rounded-xl overflow-hidden z-30">
-          <img src="https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&fit=crop&w=800&q=80" className="w-full h-full object-cover" alt="" />
-        </div>
-
-        {/* Item 4 */}
-        <div className="item-3 absolute top-[35%] right-[10%] w-[320px] h-[450px] shadow-2xl rounded-xl overflow-hidden z-40">
-          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" className="w-full h-full object-cover" alt="" />
-        </div>
+      <div className="relative w-full md:w-1/2 h-[60vh] flex items-center justify-center">
+        {portfolioItems.map((item, i) => (
+          <div 
+            key={item.id}
+            className={`gallery-item item-${i+1} absolute w-[280px] h-[380px] md:w-[20vw] md:h-[55vh] rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 bg-zinc-900`}
+          >
+            <img 
+              src={item.img} 
+              className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" 
+              alt={item.title} 
+            />
+            <div className="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 to-transparent">
+              <span className="text-white text-xs font-bold tracking-widest uppercase">{item.title}</span>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
