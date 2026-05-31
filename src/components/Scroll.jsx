@@ -55,8 +55,9 @@ const Scroll = () => {
         </div>
 
         {/* Revealed White Text */}
-        <h1 className={`${sharedTextStyle} text-white relative z-10 mix-blend-difference`}>
-          THE ONLY <br /> DESIGNER
+        <h1 className={`${sharedTextStyle} text-white relative z-10 mix-blend-difference tracking-wide`}>
+          THE WIN
+          {/* THE ONLY <br /> DESIGNER */}
         </h1>
 
         {/* Bottom Credits */}
@@ -80,8 +81,9 @@ const Scroll = () => {
           <p>NEW DELHI, INDIA</p>
         </div>
 
-        <h1 className={`${sharedTextStyle} text-black`}>
-          THE ONE <br /> DESIGNER
+        <h1 className={`${sharedTextStyle} text-black tracking-wide`}>
+          IMAGINE
+          {/* THE ONE <br /> DESIGNER */}
         </h1>
       </div>
 

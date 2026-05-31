@@ -9,6 +9,14 @@ body {
   color: #f9f9f9;
 }
 
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
 .top-section {
   height: 80px;
   width: 100vw;

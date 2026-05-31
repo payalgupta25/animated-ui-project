@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState , useEffect} from 'react'
 import './App.css'
 import Footer from './components/Footer.jsx'
 import Infinite from './components/Infinite.jsx'
@@ -9,21 +9,28 @@ import Scroll from './components/Scroll.jsx'
 import TextImg from './components/TextImg.jsx'
 import Gallery from './components/Gallery.jsx'
 import Horizontal from './components/Horizontal.jsx'
+import Parallex from './components/Parallex.jsx'
+import { ScrollSmoother } from 'gsap/ScrollSmoother';
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
 function App() {
+  
+  useEffect(() => {
+    setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 500);
+  }, []);
 
   return (
     <div>
       <HeroSection/>
-      <Scroll/>
       <Horizontal/>
+      {/* <Reveal/> */}
       <Noah/>
+      <Scroll/>
       <TextImg/>
-      <Gallery/>
       {/* <Infinite/> */}
-      {/* <Reveal
-        text="SOHub"
-        className='7xl font-bold'
-        image="https://png.pngtree.com/png-vector/20230831/ourmid/pngtree-3d-fluid-amorphous-in-gradient-multiple-colors-png-image_9190542.png"/> */}
+      <Parallex/>
       <Footer/>
     </div>
   )

@@ -45,7 +45,7 @@ const TextImg = () => {
   return (
     <div ref={containerRef} className="section-container">
       <div className="text-content">
-        We craft&nbsp;
+        Let's build&nbsp;
         <div className="img-reveal-wrapper">
           <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80" className="inner-img" alt="" />
         </div> 

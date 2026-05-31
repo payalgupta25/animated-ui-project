@@ -9,7 +9,7 @@ const Noah = () => {
     { id: 1, title: "Art Direction", sub: "Identity", img: "https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=800" },
     { id: 2, title: "Branding", sub: "Strategy", img: "https://cocosolution.com/cmsAdmin/uploads/474a9c4561ee59de57cbf98308ed4615.jpg" },
     { id: 3, title: "Webflow", sub: "Development", img: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=800" },
-    { id: 4, title: "UI/UX Design", sub: "Experience", img: "https://technoyuga.com/wp-content/w3-webp/uploads/2025/07/ui-ux-app-development.pngw3.webp" },
+    { id: 4, title: "UI/UX Design", sub: "Experience", img: "https://cdn.prod.website-files.com/67e3b7dce5229f7187681205/689acb4c64b8162f6c2297cf_6863649582c44aec25d277b0_Screenshot%202025-07-01%20at%2010.00.59%E2%80%AFAM.webp" },
     { id: 5, title: "GSAP Animations", sub: "Motion", img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800" },
   ];
 
